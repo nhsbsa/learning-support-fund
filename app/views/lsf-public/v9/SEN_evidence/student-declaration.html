@@ -132,7 +132,9 @@
             {% endif %}
             <div class="nhsuk-checkboxes">
               <div class="nhsuk-checkboxes__item">
-                <input class="nhsuk-checkboxes__input" id="accept-declaration" name="accept-declaration" type="checkbox" value="yes" required{% if values.acceptDeclaration === 'yes' %} checked{% endif %}{% if error %} aria-describedby="accept-declaration-error"{% endif %}>
+                <input class="nhsuk-checkboxes__input" id="accept-declaration" name="accept-declaration" 
+                type="checkbox" value="yes" required{% if values.acceptDeclaration === 'yes' %} 
+                checked{% endif %}{% if error %} aria-describedby="accept-declaration-error"{% endif %}>
                 <label class="nhsuk-label nhsuk-checkboxes__label" for="accept-declaration">Accept declaration</label>
               </div>
             </div>
@@ -159,8 +161,8 @@
               clearError()
               // The normal browser route is used once the declaration has been accepted.
               // The server-side POST route remains as the no-JavaScript fallback.
-              form.action = '/application-completed'
-              form.method = 'get'
+             // form.action = '/application-completed'
+            //  form.method = 'get'
               return
             }
 

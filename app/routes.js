@@ -120,7 +120,7 @@ router.post('/submit-student-declaration', (req, res) => {
   const sessionData = req.session.data || (req.session.data = {})
   const acceptDeclaration = (req.body && (req.body['accept-declaration'] || req.body.acceptDeclaration)) || sessionData['accept-declaration'] || sessionData.acceptDeclaration
   const acceptedValues = ['yes', 'on', 'true', true]
-  if (!acceptedValues.includes(acceptDeclaration)) {
+  if (![acceptDeclaration].flat().some(value => acceptedValues.includes(value))){
     return res.render(senView('student-declaration'), {
       values: { acceptDeclaration },
       error: { text: 'Accept the declaration before submitting your claim', href: '#accept-declaration', message: 'Accept the declaration before submitting your claim' }
