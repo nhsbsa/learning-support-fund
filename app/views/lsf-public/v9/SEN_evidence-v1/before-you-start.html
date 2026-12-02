@@ -1,0 +1,30 @@
+{% extends 'lsf-layout.html' %}
+{% set pageName = 'Before you start' %}
+
+{% block beforeContent %}
+  <a class="nhsuk-back-link" href="/sen">Go back</a>
+{% endblock %}
+
+{% block content %}
+  <div class="nhsuk-grid-row">
+    <div class="nhsuk-grid-column-two-thirds">
+      <h1>Before you start</h1>
+      <p>You can claim £2,000 per academic year in Parental Support if eligible, regardless of how many dependent children you have.</p>
+      <p>If you have more than one child, you only need to provide details for one child to apply for Parental Support.</p>
+
+      <h2>If your child is under 15 on the first day of your academic year</h2>
+      <p>You will need to update your child's birth certificate or adoption certificate.</p>
+
+      <h2>If your child is aged 15 to 17 on the first day of your academic year</h2>
+      <p>As well as a birth or adoption certificate, you must provide one of the following as evidence of special educational needs (SEN) registration:</p>
+      <ul>
+        <li>Education, Health and Care (EHC) plan</li>
+        <li>Statement of Special Educational Needs (SEN)</li>
+        <li>Signed letter from their school or college confirming SEN registration</li>
+      </ul>
+
+      <p class="nhsuk-u-font-weight-bold">Children over 17 are not eligible.</p>
+      <a class="nhsuk-button" href="/parental-support">Continue</a>
+    </div>
+  </div>
+{% endblock %}

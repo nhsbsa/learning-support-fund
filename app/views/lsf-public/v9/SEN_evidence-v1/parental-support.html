@@ -1,0 +1,49 @@
+{% extends 'lsf-layout.html' %}
+{% set pageName = 'Parental Support' %}
+
+{% block beforeContent %}
+  <a class="nhsuk-back-link" href="/before-you-start">Go back</a>
+{% endblock %}
+
+{% block content %}
+  <div class="nhsuk-grid-row">
+    <div class="nhsuk-grid-column-two-thirds">
+      {% if error %}
+        {{ errorSummary({ titleText: 'There is a problem', errorList: [{ text: error.message, href: '#' + error.field }] }) }}
+      {% endif %}
+
+      <p class="nhsuk-hint">SSRN0001217 - Jen Smith</p>
+
+      <form action="/parental-support" method="post">
+        <div class="nhsuk-form-group{% if error %} nhsuk-form-group--error{% endif %}">
+          <fieldset class="nhsuk-fieldset">
+            <legend class="nhsuk-fieldset__legend nhsuk-fieldset__legend--xl">
+              <h1 class="nhsuk-fieldset__heading">Do you have parental responsibility for a child?</h1>
+            </legend>
+
+            <p>Parental responsibility means having the legal rights and responsibilities to make important decisions about a child's upbringing, including their education and medical care.</p>
+
+            {% if error %}
+              <span class="nhsuk-error-message"><span class="nhsuk-u-visually-hidden">Error:</span> {{ error.message }}</span>
+            {% endif %}
+
+            <div class="nhsuk-radios">
+              <div class="nhsuk-radios__item">
+                <input class="nhsuk-radios__input" id="dependent-child-yes" name="has-dependent-child" type="radio" value="yes">
+                <label class="nhsuk-radios__label" for="dependent-child-yes">Yes</label>
+              </div>
+              <div class="nhsuk-radios__item">
+                <input class="nhsuk-radios__input" id="dependent-child-no" name="has-dependent-child" type="radio" value="no">
+                <label class="nhsuk-radios__label" for="dependent-child-no">No</label>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+
+        <button class="nhsuk-button" type="submit">Continue</button>
+      </form>
+
+      <p><a class="nhsuk-link" href="/sen">Cancel</a></p>
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends 'lsf-public/v9/SEN_evidence/lsf-layout.html' %}
+{% set pageName = 'Check your answers' %}
+
+{% block outerContent %}
+  <a class=\"nhsuk-back-link\" href=\"{{ evidenceOverviewPath }}\">Go back</a>
+{% endblock %}
+
+{% block content %}
+  <div class="nhsuk-grid-row">
+    <div class="nhsuk-grid-column-two-thirds">
+      <h1>Check your answers before submitting your application</h1>
+      <h2>Parental Support</h2>
+
+      <dl class="nhsuk-summary-list">
+        <div class="nhsuk-summary-list__row">
+          <dt class="nhsuk-summary-list__key">Parental responsibility</dt>
+          <dd class="nhsuk-summary-list__value">{{ answers.parentalResponsibility }}</dd>
+          <dd class="nhsuk-summary-list__actions"><a class="nhsuk-link" href="/parental-support">Change<span class="nhsuk-u-visually-hidden"> parental responsibility</span></a></dd>
+        </div>
+        <div class="nhsuk-summary-list__row">
+          <dt class="nhsuk-summary-list__key">Child's name</dt>
+          <dd class="nhsuk-summary-list__value">{{ answers.childName }}</dd>
+          <dd class="nhsuk-summary-list__actions"><a class="nhsuk-link" href="/child-details">Change<span class="nhsuk-u-visually-hidden"> child's name</span></a></dd>
+        </div>
+        <div class="nhsuk-summary-list__row">
+          <dt class="nhsuk-summary-list__key">Child's date of birth</dt>
+          <dd class="nhsuk-summary-list__value">{{ answers.childDob }}</dd>
+          <dd class="nhsuk-summary-list__actions"><a class="nhsuk-link" href="/child-details">Change<span class="nhsuk-u-visually-hidden"> child's date of birth</span></a></dd>
+        </div>
+        <div class="nhsuk-summary-list__row">
+          <dt class="nhsuk-summary-list__key">Evidence</dt>
+          <dd class="nhsuk-summary-list__value">{{ answers.evidenceFile }}</dd>
+          <dd class="nhsuk-summary-list__actions"><a class="nhsuk-link" href="{{ evidenceOverviewPath }}">Change<span class="nhsuk-u-visually-hidden"> evidence</span></a></dd>
+        </div>
+      </dl>
+
+      <a class="nhsuk-button" href="/student-declaration">Continue</a>
+    </div>
+  </div>
+{% endblock %}

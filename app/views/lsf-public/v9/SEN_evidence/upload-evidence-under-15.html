@@ -1,0 +1,49 @@
+{% extends 'lsf-public/v9/SEN_evidence/lsf-layout.html' %}
+{% set pageName = 'Upload your evidence' %}
+
+{% block outerContent %}
+  <a class=\"nhsuk-back-link\" href=\"/evidence-overview-under-15\">Go back</a>
+{% endblock %}
+
+{% block content %}
+  <div class="nhsuk-grid-row">
+    <div class="nhsuk-grid-column-two-thirds">
+      {% if error %}
+        {{ errorSummary({ titleText: 'There is a problem', errorList: [{ text: error.message, href: '#' + error.field }] }) }}
+      {% endif %}
+
+      <h1>Upload your evidence</h1>
+      <h2>Requirements for your evidence</h2>
+      <ul class="nhsuk-list nhsuk-list--bullet">
+        <li>be an original document</li>
+        <li>show the full document</li>
+        <li>be clear and in focus</li>
+        <li>be in colour</li>
+        <li>not be protected by a password</li>
+        <li>not be altered by computer software</li>
+      </ul>
+
+      <h2>File size and type</h2>
+      <p>Attachments must be jpg, jpeg, bmp, png, tif or pdf, and no more than 8MB.</p>
+
+      <form action="/upload-evidence-under-15" method="post" enctype="multipart/form-data">
+        <div class="nhsuk-form-group">
+          <label class="nhsuk-label" for="evidence-type">Type of evidence</label>
+          <select class="nhsuk-select" id="evidence-type" name="evidence-type">
+            <option value="">Select the type of evidence</option>
+            <option>Birth certificate</option>
+            <option>Adoption certificate</option>
+          </select>
+        </div>
+
+        <div class="nhsuk-form-group nhsuk-file-upload" data-module="nhsuk-file-upload">
+          <label class="nhsuk-label" for="evidence-file">Upload a file</label>
+          <span class="nhsuk-hint" id="evidence-file-hint">Choose a JPG, JPEG, BMP, PNG, TIF or PDF file that is 8MB or smaller.</span>
+          <input class="nhsuk-file-upload__input" id="evidence-file" name="evidence-file" type="file" accept=".jpg,.jpeg,.bmp,.png,.tif,.pdf" aria-describedby="evidence-file-hint">
+        </div>
+
+        <button class="nhsuk-button" type="submit">Upload file</button>
+      </form>
+    </div>
+  </div>
+{% endblock %}

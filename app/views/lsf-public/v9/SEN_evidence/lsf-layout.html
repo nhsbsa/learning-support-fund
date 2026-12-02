@@ -1,0 +1,41 @@
+{#
+  Learning Support Fund shared layout.
+  This keeps the NHS Prototype Kit's base layout and replaces only the
+  service header and footer used by the LSF journey.
+#}
+{% extends "layout.html" %}
+
+{% block head %}
+  {{ super() }}
+  <style>
+    .lsf-footer { margin-top: 56px; padding: 30px 0; border-top: 4px solid #005eb8; background: #d8dde0; }
+    .lsf-footer__inner { max-width: 960px; margin: 0 auto; padding: 0 32px; }
+    .lsf-footer__links { display: flex; flex-wrap: wrap; gap: 18px; margin: 0 0 24px; padding: 0; list-style: none; }
+    .lsf-footer a { color: #005eb8; }
+    .nhsuk-error-summary__list a, .nhsuk-error-summary__list a:visited { color: #d5281b; font-weight: 600; text-decoration: underline; }
+    @media (max-width: 40.0525em) {
+      .lsf-header__inner, .lsf-footer__inner { padding-right: 16px; padding-left: 16px; }
+    }
+  </style>
+{% endblock %}
+
+{% block header %}
+  {{ header({
+    transactional: true,
+    transactionalService: {
+      name: "Learning Support Fund",
+      href: "/sen"
+    }
+  }) }}
+{% endblock %}
+
+{% block footer %}
+  <footer class="lsf-footer">
+    <div class="lsf-footer__inner">
+      <ul class="lsf-footer__links">
+        <li><a href="#">Accessibility</a></li><li><a href="#">Contact us</a></li><li><a href="#">Cookies</a></li><li><a href="#">Privacy</a></li><li><a href="#">Terms and conditions</a></li>
+      </ul>
+      <p class="nhsuk-body-s">Built by the NHS Business Services Authority<br>© Crown copyright</p>
+    </div>
+  </footer>
+{% endblock %}

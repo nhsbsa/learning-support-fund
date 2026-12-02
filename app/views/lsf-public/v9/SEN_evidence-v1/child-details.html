@@ -1,0 +1,65 @@
+{% extends 'lsf-layout.html' %}
+{% set pageName = "Enter your child's details" %}
+
+{% block beforeContent %}
+  <a class="nhsuk-back-link" href="/parental-support">Go back</a>
+{% endblock %}
+
+{% block content %}
+  <div class="nhsuk-grid-row">
+    <div class="nhsuk-grid-column-two-thirds">
+      {% if error %}
+        {{ errorSummary({ titleText: 'There is a problem', errorList: [{ text: error.message, href: '#' + error.field }] }) }}
+      {% endif %}
+
+      <p class="nhsuk-hint">SSRN0001217 - Jen Smith</p>
+      <h1>Enter your child's details</h1>
+      <p>Please confirm the name and date of birth of your youngest child on the birth certificate you will be providing as evidence.</p>
+      <p>We only need details and evidence of one eligible child who is either:</p>
+      <ul class="nhsuk-list nhsuk-list--bullet">
+        <li>under 15 years old</li>
+        <li>under 17 years old and registered with special educational needs</li>
+      </ul>
+
+      <form action="/child-details" method="post">
+        <div class="nhsuk-form-group{% if error and error.field == 'child-full-name' %} nhsuk-form-group--error{% endif %}">
+          <h2 class="nhsuk-heading-m" id="child-name-heading">Child's name</h2>
+          <label class="nhsuk-label nhsuk-u-visually-hidden" for="child-full-name">Child's name</label>
+          <span class="nhsuk-hint">Enter the name as it appears on their birth or adoption certificate.</span>
+          {% if error and error.field == 'child-full-name' %}
+            <span class="nhsuk-error-message"><span class="nhsuk-u-visually-hidden">Error:</span> {{ error.message }}</span>
+          {% endif %}
+          <input class="nhsuk-input nhsuk-input--width-20" id="child-full-name" name="child-full-name" value="{{ values.childFullName }}" aria-labelledby="child-name-heading">
+        </div>
+
+        <div class="nhsuk-form-group{% if error and error.field == 'child-dob-day' %} nhsuk-form-group--error{% endif %}">
+          <h2 class="nhsuk-heading-m" id="child-dob-heading">Child's date of birth</h2>
+          <fieldset class="nhsuk-fieldset" aria-labelledby="child-dob-heading">
+            <legend class="nhsuk-u-visually-hidden">Child's date of birth</legend>
+            <span class="nhsuk-hint">For example, 27 3 2011</span>
+            {% if error and error.field == 'child-dob-day' %}
+              <span class="nhsuk-error-message"><span class="nhsuk-u-visually-hidden">Error:</span> {{ error.message }}</span>
+            {% endif %}
+            <div class="nhsuk-date-input" id="child-dob">
+              <div class="nhsuk-date-input__item">
+                <label class="nhsuk-label nhsuk-date-input__label" for="child-dob-day">Day</label>
+                <input class="nhsuk-input nhsuk-input--width-2" id="child-dob-day" name="child-dob-day" inputmode="numeric" value="{{ values.day }}">
+              </div>
+              <div class="nhsuk-date-input__item">
+                <label class="nhsuk-label nhsuk-date-input__label" for="child-dob-month">Month</label>
+                <input class="nhsuk-input nhsuk-input--width-2" id="child-dob-month" name="child-dob-month" inputmode="numeric" value="{{ values.month }}">
+              </div>
+              <div class="nhsuk-date-input__item">
+                <label class="nhsuk-label nhsuk-date-input__label" for="child-dob-year">Year</label>
+                <input class="nhsuk-input nhsuk-input--width-4" id="child-dob-year" name="child-dob-year" inputmode="numeric" value="{{ values.year }}">
+              </div>
+            </div>
+          </fieldset>
+        </div>
+
+        <button class="nhsuk-button" type="submit">Continue</button>
+      </form>
+      <p><a class="nhsuk-link" href="/sen">Cancel</a></p>
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,135 @@
+{% extends 'lsf-public/v9/SEN_evidence/lsf-layout.html' %}
+{% set pageName = 'Academic year September 2026 details - Parental Support status' %}
+
+{% block head %}
+  {{ super() }}
+  <style>
+    .lsf-summary-item { margin-bottom: 32px; }
+    .lsf-summary-item .nhsuk-heading-s { margin-bottom: 8px; }
+    .lsf-summary-item p { margin-bottom: 0; }
+    .lsf-training-grant { margin-top: 48px; }
+    .lsf-training-grant__intro { max-width: 620px; }
+    .lsf-further-funding { margin-top: 48px; }
+    .lsf-funding-tabs { display: flex; flex-wrap: wrap; gap: 0; margin: 0; padding: 0; border-bottom: 1px solid #aeb7bd; list-style: none; }
+    .lsf-funding-tabs li { margin: 0; }
+    .lsf-funding-tabs span { display: block; height: 100%; padding: 12px 16px; background: #e8edee; color: #212b32; font-weight: 600; }
+    .lsf-funding-tabs [aria-current='page'] { position: relative; top: 1px; background: #fff; border: 1px solid #aeb7bd; border-bottom-color: #fff; }
+    .lsf-funding-tabs [aria-disabled='true'] { color: #4c6272; }
+    .lsf-parental-support-panel { padding: 24px; border: 1px solid #aeb7bd; border-top: 0; background: #fff; }
+    .lsf-status-table { width: 100%; border-collapse: collapse; margin-bottom: 48px; }
+    .lsf-status-table th, .lsf-status-table td { padding: 16px 24px 16px 0; text-align: left; vertical-align: top; }
+    .lsf-status-table th { font-weight: 700; border-bottom: 1px solid #d8dde0; }
+    .lsf-status-table td { border-bottom: 1px solid #d8dde0; }
+    .lsf-status-table th:last-child, .lsf-status-table td:last-child { padding-right: 0; }
+      @media (max-width: 40.0525em) {
+      .lsf-training-grant, .lsf-further-funding { margin-top: 32px; }
+      .lsf-funding-tabs { display: block; border: 0; }
+      .lsf-funding-tabs span { border: 1px solid #aeb7bd; }
+      .lsf-funding-tabs [aria-current='page'] { top: 0; border: 1px solid #aeb7bd; }
+      .lsf-parental-support-panel { padding: 16px; border-top: 1px solid #aeb7bd; }
+      .lsf-status-table, .lsf-status-table tbody, .lsf-status-table tr, .lsf-status-table th, .lsf-status-table td { display: block; width: 100%; }
+      .lsf-status-table thead { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+      .lsf-status-table tr { padding: 16px 0; border-bottom: 1px solid #d8dde0; }
+      .lsf-status-table td { padding: 4px 0; border: 0; }
+      .lsf-status-table td::before { content: attr(data-label); display: block; font-weight: 700; margin-bottom: 4px; }
+    }
+  </style>
+{% endblock %}
+
+{% block beforeContent %}
+  {{ breadcrumb({
+    items: [
+      { href: '/sen', text: 'Home' },
+      { text: 'Academic year details' }
+    ]
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="nhsuk-grid-row">
+    <div class="nhsuk-grid-column-full">
+      <h1>Academic year September 2026 details</h1>
+      <section aria-labelledby="course-details-heading">
+        <h2 id="course-details-heading" class="nhsuk-heading-m">Course details</h2>
+        <div class="nhsuk-grid-row">
+          <div class="nhsuk-grid-column-one-third">
+            <div class="lsf-summary-item"><h3 class="nhsuk-heading-s">Course name</h3><p>Occupational Therapy</p></div>
+            <div class="lsf-summary-item"><h3 class="nhsuk-heading-s">University</h3><p>New College Durham</p></div>
+            <div class="lsf-summary-item"><h3 class="nhsuk-heading-s">Academic year</h3><p>September 2026</p></div>
+            <div class="lsf-summary-item"><h3 class="nhsuk-heading-s">Course details</h3><p><a class="nhsuk-link" href="#">Edit enrolment details</a></p></div>
+          </div>
+          <div class="nhsuk-grid-column-one-third">
+            <div class="lsf-summary-item"><h3 class="nhsuk-heading-s">Attendance status</h3><p>University confirmation needed for term 1</p></div>
+            <div class="lsf-summary-item"><h3 class="nhsuk-heading-s">Declaration</h3><p><a class="nhsuk-link" href="#">View course declaration</a></p></div>
+            <div class="lsf-summary-item"><h3 class="nhsuk-heading-s">Attendance</h3><p>Part Time</p></div>
+            <div class="lsf-summary-item"><h3 class="nhsuk-heading-s">Repeat year</h3><p>No</p></div>
+          </div>
+          <div class="nhsuk-grid-column-one-third">
+            <div class="lsf-summary-item"><h3 class="nhsuk-heading-s">Course length</h3><p>3 years</p></div>
+            <div class="lsf-summary-item"><h3 class="nhsuk-heading-s">Course year</h3><p>Year 3</p></div>
+            <div class="lsf-summary-item"><h3 class="nhsuk-heading-s">Final year</h3><p>Yes</p></div>
+          </div>
+        </div>
+      </section>
+
+      <hr class="nhsuk-section-break nhsuk-section-break--l nhsuk-section-break--visible">
+      <section aria-labelledby="training-grant-heading" class="nhsuk-grid-row lsf-training-grant">
+        <div class="nhsuk-grid-column-two-thirds">
+        <h2 id="training-grant-heading">Training Grant</h2>
+        <h3 class="nhsuk-heading-s">Application for Training Grant</h3>
+        <p class="lsf-training-grant__intro">Training Grant is a non-means tested grant of £5,000 per academic year. For more information, <a class="nhsuk-link" href="#">please visit our website.</a></p>
+
+        <h3 class="nhsuk-heading-m">Application status</h3>
+        <table class="lsf-status-table">
+          <thead>
+            <tr>
+              <th scope="col">Application</th>
+              <th scope="col">Status</th>
+              <th scope="col">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Application">Training Grant</td>
+              <td data-label="Status">{{ trainingGrantApplicationStatus }}</td>
+              <td data-label="Action"><a class="nhsuk-link" href="#">Upload further evidence</a></td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+      </section>
+
+      <section class="nhsuk-grid-row lsf-further-funding" aria-labelledby="further-funding-heading">
+        <div class="nhsuk-grid-column-two-thirds">
+          <h2 id="further-funding-heading" class="nhsuk-heading-m">Apply for further NHS Learning Support Funding</h2>
+          <nav aria-label="Further NHS Learning Support Funding">
+            <ul class="lsf-funding-tabs">
+              <li><span aria-current="page">Parental Support</span></li>
+              <li><span aria-disabled="true">Travel and Dual Accommodation Expenses</span></li>
+              <li><span aria-disabled="true">Exceptional Support Fund</span></li>
+            </ul>
+          </nav>
+          <section class="lsf-parental-support-panel" aria-labelledby="parental-support-heading">
+            <h3 id="parental-support-heading" class="nhsuk-heading-s">Parental Support</h3>
+            <p>You're eligible for Parental Support if you have parental responsibility for a child who is either:</p>
+            <ul class="nhsuk-list nhsuk-list--bullet">
+              <li>under the age of 15 years</li>
+              <li>under 17 years if the child is registered with special educational needs</li>
+            </ul>
+            <table class="lsf-status-table">
+              <thead><tr><th scope="col">Application</th><th scope="col">Status</th><th scope="col">Action</th></tr></thead>
+              <tbody><tr>
+                <td data-label="Application">Parental Support</td>
+                <td data-label="Status">{{ parentalSupportApplicationStatus }}</td>
+                <td data-label="Action">{% if parentalSupportApplicationStatus == 'Pending approval' %}<a class="nhsuk-link" href="{{ parentalSupportEvidenceUploadPath }}">Upload further evidence</a>{% else %}—{% endif %}</td>
+              </tr></tbody>
+            </table>
+            {% if parentalSupportApplicationStatus == 'Not started' %}
+              <p><a class="nhsuk-button" href="/before-you-start">Apply for Parental Support</a></p>
+            {% endif %}
+          </section>
+        </div>
+      </section>
+    </div>
+  </div>
+{% endblock %}
