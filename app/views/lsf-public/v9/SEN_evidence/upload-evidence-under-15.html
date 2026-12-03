@@ -2,7 +2,7 @@
 {% set pageName = 'Upload your evidence' %}
 
 {% block outerContent %}
-  <a class=\"nhsuk-back-link\" href=\"/evidence-overview-under-15\">Go back</a>
+  <a class="nhsuk-back-link" href="/evidence-overview-under-15">Go back</a>
 {% endblock %}
 
 {% block content %}
@@ -46,4 +46,7 @@
       </form>
     </div>
   </div>
+
+  {% include "lsf-public/v9/SEN_evidence/file-upload-enhancement.html" %}
+
 {% endblock %}
